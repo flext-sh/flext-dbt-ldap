@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """FLEXT DBT LDAP Constants - Thin MRO Facade.
 
 from flext_core import FlextConstants as Constants

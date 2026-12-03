@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Thin public utilities facade for flext-dbt-ldap.
 
 Project-specific helpers are composed from private mixins; inherited parents
