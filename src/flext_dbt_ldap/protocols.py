@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """DBT LDAP protocols for FLEXT ecosystem.
 
 Copyright (c) 2026 FLEXT Team. All rights reserved.
@@ -12,6 +12,7 @@ from flext_meltano import FlextMeltanoProtocols
 
 from flext_dbt_ldap._protocols import (
     FlextDbtLdapProtocolsBase,
+    FlextDbtLdapProtocolsConfig,
     FlextDbtLdapProtocolsDbt,
     FlextDbtLdapProtocolsDimensions,
     FlextDbtLdapProtocolsResults,
@@ -30,6 +31,7 @@ class FlextDbtLdapProtocols(FlextMeltanoProtocols, FlextLdapProtocols):
         FlextDbtLdapProtocolsResults,
         FlextDbtLdapProtocolsSchema,
         FlextDbtLdapProtocolsShared,
+        FlextDbtLdapProtocolsConfig,
     ):
         """DBT domain protocols."""
 
