@@ -9,6 +9,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+from flext_core import SettingsConfigDict
+
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Annotated
 
@@ -29,7 +31,7 @@ def _empty_dict_str_str() -> Mapping[str, str]:
 class FlextDbtLdapSettings(FlextLdapSettings, FlextMeltanoSettings):
     """DBT LDAP settings; connection via ``Ldap.*``, dbt knobs via ``DbtLdap.*``."""
 
-    model_config = m.SettingsConfigDict(
+    model_config = SettingsConfigDict(
         env_prefix="FLEXT_DBT_LDAP_",
         env_nested_delimiter="__",
         extra="ignore",
