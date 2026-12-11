@@ -12,10 +12,12 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Annotated
 
-# NOTE (multi-agent): mro-rn88 — inherit FlextLdapSettings so LDAP connection scalars
-# come from settings.Ldap.* (SSOT); FlextMeltanoSettings adds the dbt/meltano surface.
 from flext_ldap import FlextLdapSettings
 from flext_meltano import FlextMeltanoSettings, m
+
+# NOTE (multi-agent): mro-rn88 — inherit FlextLdapSettings so LDAP connection scalars
+# come from settings.Ldap.* (SSOT); FlextMeltanoSettings adds the dbt/meltano surface.
+from pydantic_settings import SettingsConfigDict
 
 
 def _empty_list_str() -> list[str]:
@@ -29,7 +31,7 @@ def _empty_dict_str_str() -> Mapping[str, str]:
 class FlextDbtLdapSettings(FlextLdapSettings, FlextMeltanoSettings):
     """DBT LDAP settings; connection via ``Ldap.*``, dbt knobs via ``DbtLdap.*``."""
 
-    model_config = m.SettingsConfigDict(
+    model_config = SettingsConfigDict(
         env_prefix="FLEXT_DBT_LDAP_",
         env_nested_delimiter="__",
         extra="ignore",
