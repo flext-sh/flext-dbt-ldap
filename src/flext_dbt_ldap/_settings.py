@@ -9,9 +9,6 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from pydantic_settings import SettingsConfigDict
-
-
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Annotated
 
@@ -19,6 +16,7 @@ from typing import TYPE_CHECKING, Annotated
 # come from settings.Ldap.* (SSOT); FlextMeltanoSettings adds the dbt/meltano surface.
 from flext_ldap import FlextLdapSettings
 from flext_meltano import FlextMeltanoSettings, m
+from pydantic_settings import SettingsConfigDict
 
 
 def _empty_list_str() -> list[str]:
