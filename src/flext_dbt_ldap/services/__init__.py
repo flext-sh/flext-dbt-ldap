@@ -16,11 +16,10 @@ if TYPE_CHECKING:
     from flext_dbt_ldap.services.sync import FlextDbtLdapSync
 
 
-__all__: tuple[str, ...] = ("FlextDbtLdapClient", "FlextDbtLdapSync")
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextDbtLdapClient": ".client",
+    "FlextDbtLdapSync": ".sync",
+}
+__all__ = ("FlextDbtLdapClient", "FlextDbtLdapSync")
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextDbtLdapClient": ".client", "FlextDbtLdapSync": ".sync"},
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
