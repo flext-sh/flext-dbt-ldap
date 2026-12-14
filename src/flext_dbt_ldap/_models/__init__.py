@@ -41,12 +41,4 @@ install_lazy_exports(
         "FlextDbtLdapModelsShared": ".shared",
     },
     public_exports=__all__,
-    deferred_members=(
-        "FlextDbtLdapModelsConfig",
-        "FlextDbtLdapModelsDbt",
-        "FlextDbtLdapModelsDimensions",
-        "FlextDbtLdapModelsResults",
-        "FlextDbtLdapModelsSchema",
-        "FlextDbtLdapModelsShared",
-    ),
 )

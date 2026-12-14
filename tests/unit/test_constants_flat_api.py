@@ -13,7 +13,9 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from tests import c, m, p, t, tm, u
+import flext_infra
+
+from tests import c, m, p, t, tm
 
 
 class TestsFlextDbtLdapConstantsFlatApi:
@@ -22,7 +24,7 @@ class TestsFlextDbtLdapConstantsFlatApi:
     # --- Flat constants surface (public contract) --------------------------
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         ("actual", "expected"),
         [
             (c.DbtLdap.CN, c.Ldap.AttributeName.COMMON_NAME),
@@ -138,13 +140,13 @@ class TestsFlextDbtLdapConstantsFlatApi:
     @staticmethod
     def test_construction_rejects_blank_identity_fields() -> None:
         """Test construction rejects blank identity fields."""
-        with u.Tests.raises(m.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(m.ValidationError):
             m.DbtLdap.UserDimension(user_id="", common_name="")
 
     @staticmethod
     def test_construction_requires_common_name() -> None:
         """Test construction requires common name."""
-        with u.Tests.raises(m.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(m.ValidationError):
             m.DbtLdap.UserDimension.model_validate({c.ContextKey.USER_ID: "jdoe"})
 
     # --- UserDimension public serialization --------------------------------

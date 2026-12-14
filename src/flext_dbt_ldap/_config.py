@@ -10,12 +10,12 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import Annotated
+from typing import TYPE_CHECKING, Annotated
 
 from flext_meltano import FlextMeltanoConfig
 from pydantic import BaseModel, ConfigDict, Field
 
-from flext_dbt_ldap.config_models import FlextDbtLdapModelsConfigNamespace
+from flext_dbt_ldap import FlextDbtLdapModelsConfigNamespace
 
 
 class FlextDbtLdapConfig(FlextMeltanoConfig):
@@ -34,7 +34,23 @@ class FlextDbtLdapConfig(FlextMeltanoConfig):
     ] = FlextDbtLdapModelsConfigNamespace.DbtLdapNamespace()
 
 
-config: FlextDbtLdapConfig = FlextDbtLdapConfig.fetch_global()
-"""Pre-instantiated frozen config singleton — ``from flext_dbt_ldap import config``."""
+if TYPE_CHECKING:
+    config: FlextDbtLdapConfig
+
+
+def __getattr__(name: str) -> FlextDbtLdapConfig:
+    """Resolve the config singleton only when it is read.
+
+    Returns:
+        The validated process-wide singleton.
+
+    Raises:
+        AttributeError: For any other name.
+
+    """
+    if name == "config":
+        return FlextDbtLdapConfig.fetch_global()
+    raise AttributeError(name)
+
 
 __all__: list[str] = ["FlextDbtLdapConfig", "config"]

@@ -23,6 +23,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+import flext_infra
 import pytest
 
 from tests import (
@@ -88,7 +89,7 @@ class TestsFlextDbtLdapServicesSync:
     # Incremental bookmark → outgoing filter + persisted state
     # ------------------------------------------------------------------ #
 
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         ("sync_method", "sync_key", "expected_filter"),
         [
             (
@@ -126,7 +127,7 @@ class TestsFlextDbtLdapServicesSync:
         tm.ok(persisted.endswith("Z"))
         tm.that(persisted, gt="20250101000000Z")
 
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         ("sync_method", "sync_key", "base_filter"),
         [
             ("sync_users_to_warehouse", c.DbtLdap.USERS, c.DbtLdap.FILTER_USER),
@@ -267,7 +268,9 @@ class TestsFlextDbtLdapServicesSync:
             },
         })
 
-        with u.Tests.raises(TypeError, match="Sync state file values must be strings"):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(
+            TypeError, match="Sync state file values must be strings"
+        ):
             _ = FlextDbtLdap(settings=settings)
 
     # ------------------------------------------------------------------ #

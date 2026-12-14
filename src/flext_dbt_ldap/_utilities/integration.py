@@ -24,8 +24,6 @@ if TYPE_CHECKING:
 class FlextDbtLdapUtilitiesIntegration(FlextDbtLdapUtilitiesEntry):
     """Typed LDAP-to-DBT transformation helpers."""
 
-    _log = u.fetch_logger(__name__)
-
     @classmethod
     def transform_groups(
         cls,
@@ -58,7 +56,9 @@ class FlextDbtLdapUtilitiesIntegration(FlextDbtLdapUtilitiesEntry):
             The resulting ``Sequence[p.DbtLdap.MembershipFact]``.
 
         """
-        cls._log.info("Transforming %d LDAP entries to membership facts", len(entries))
+        u.fetch_logger(__name__).info(
+            "Transforming %d LDAP entries to membership facts", len(entries)
+        )
         memberships: list[p.DbtLdap.MembershipFact] = []
         for entry in entries:
             try:
@@ -71,11 +71,13 @@ class FlextDbtLdapUtilitiesIntegration(FlextDbtLdapUtilitiesEntry):
                 entry_dn = (
                     str(entry.dn) if entry.dn is not None else c.DEFAULT_EMPTY_STRING
                 )
-                cls._log.exception(
+                u.fetch_logger(__name__).exception(
                     "Failed to transform memberships for entry: %s",
                     entry_dn,
                 )
-        cls._log.info("Transformed %d membership facts", len(memberships))
+        u.fetch_logger(__name__).info(
+            "Transformed %d membership facts", len(memberships)
+        )
         return memberships
 
     @classmethod
@@ -164,7 +166,7 @@ class FlextDbtLdapUtilitiesIntegration(FlextDbtLdapUtilitiesEntry):
             The resulting ``Sequence[DimensionT]``.
 
         """
-        cls._log.info(
+        u.fetch_logger(__name__).info(
             "Transforming %d LDAP %s entries to dimensions",
             len(entries),
             kind,
@@ -177,12 +179,14 @@ class FlextDbtLdapUtilitiesIntegration(FlextDbtLdapUtilitiesEntry):
                 entry_dn = (
                     str(entry.dn) if entry.dn is not None else c.DEFAULT_EMPTY_STRING
                 )
-                cls._log.exception(
+                u.fetch_logger(__name__).exception(
                     "Failed to transform %s entry: %s",
                     kind,
                     entry_dn,
                 )
-        cls._log.info("Transformed %d %s dimensions", len(dimensions), kind)
+        u.fetch_logger(__name__).info(
+            "Transformed %d %s dimensions", len(dimensions), kind
+        )
         return dimensions
 
 
