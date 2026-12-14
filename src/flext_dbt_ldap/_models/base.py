@@ -5,7 +5,3 @@ SPDX-License-Identifier: MIT
 """
 
 from __future__ import annotations
-
-
-class FlextDbtLdapModelsBase:
-    """Base family holder for flext-dbt-ldap models."""
