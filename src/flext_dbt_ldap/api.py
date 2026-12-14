@@ -9,11 +9,12 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import override
+from typing import TYPE_CHECKING, override
 
 from flext_meltano import FlextMeltanoDbtServiceBase
 
-from flext_dbt_ldap import FlextDbtLdapSettings, p, r, settings, t
+import flext_dbt_ldap
+from flext_dbt_ldap import FlextDbtLdapSettings, p, r, t
 from flext_dbt_ldap.services import FlextDbtLdapSync
 
 
@@ -49,10 +50,28 @@ class FlextDbtLdap(FlextDbtLdapSync):
             The resulting ``p.Result[t.JsonMapping]``.
 
         """
-        return r[t.JsonMapping].ok(settings.model_dump(exclude_none=True))
+        return r[t.JsonMapping].ok(
+            (flext_dbt_ldap.settings).model_dump(exclude_none=True)
+        )
 
 
-dbt_ldap: FlextDbtLdap = FlextDbtLdap.fetch_global()
-"""Process-wide FlextDbtLdap facade singleton resolved from the service container."""
+if TYPE_CHECKING:
+    dbt_ldap: FlextDbtLdap
+
+
+def __getattr__(name: str) -> FlextDbtLdap:
+    """Resolve the dbt_ldap singleton only when it is read.
+
+    Returns:
+        The validated process-wide singleton.
+
+    Raises:
+        AttributeError: For any other name.
+
+    """
+    if name == "dbt_ldap":
+        return FlextDbtLdap.fetch_global()
+    raise AttributeError(name)
+
 
 __all__: list[str] = ["FlextDbtLdap", "dbt_ldap"]
