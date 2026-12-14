@@ -11,9 +11,8 @@ from typing import Annotated, Self
 
 from flext_ldap import m, u
 
-from flext_dbt_ldap import c, t
+from flext_dbt_ldap import _utilities, c, t
 from flext_dbt_ldap._models import FlextDbtLdapModelsShared
-from flext_dbt_ldap._utilities import FlextDbtLdapUtilitiesEntry
 
 
 class FlextDbtLdapModelsDimensions(FlextDbtLdapModelsShared):
@@ -96,7 +95,7 @@ class FlextDbtLdapModelsDimensions(FlextDbtLdapModelsShared):
                     attrs,
                     c.DbtLdap.TELEPHONE_NUMBER,
                 ),
-                is_active=FlextDbtLdapUtilitiesEntry.active_entry(attrs),
+                is_active=_utilities.FlextDbtLdapUtilitiesEntry.active_entry(attrs),
                 created_date=u.Ldap.resolve_first_attribute_value(
                     attrs,
                     c.DbtLdap.CREATE_TIMESTAMP,

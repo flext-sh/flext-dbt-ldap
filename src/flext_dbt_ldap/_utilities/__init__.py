@@ -32,9 +32,4 @@ install_lazy_exports(
         "FlextDbtLdapUtilitiesMacros": ".macros",
     },
     public_exports=__all__,
-    deferred_members=(
-        "FlextDbtLdapUtilitiesEntry",
-        "FlextDbtLdapUtilitiesIntegration",
-        "FlextDbtLdapUtilitiesMacros",
-    ),
 )

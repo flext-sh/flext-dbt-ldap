@@ -37,10 +37,4 @@ install_lazy_exports(
         "FlextDbtLdapConstantsTransformation": ".transformation",
     },
     public_exports=__all__,
-    deferred_members=(
-        "FlextDbtLdapConstantsAttributes",
-        "FlextDbtLdapConstantsBase",
-        "FlextDbtLdapConstantsSearch",
-        "FlextDbtLdapConstantsTransformation",
-    ),
 )
