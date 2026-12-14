@@ -44,13 +44,4 @@ install_lazy_exports(
         "FlextDbtLdapProtocolsShared": ".shared",
     },
     public_exports=__all__,
-    deferred_members=(
-        "FlextDbtLdapProtocolsBase",
-        "FlextDbtLdapProtocolsConfig",
-        "FlextDbtLdapProtocolsDbt",
-        "FlextDbtLdapProtocolsDimensions",
-        "FlextDbtLdapProtocolsResults",
-        "FlextDbtLdapProtocolsSchema",
-        "FlextDbtLdapProtocolsShared",
-    ),
 )
