@@ -10,7 +10,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Annotated
+from typing import Annotated
 
 from flext_meltano import FlextMeltanoConfig
 from pydantic import BaseModel, ConfigDict, Field
@@ -34,8 +34,8 @@ class FlextDbtLdapConfig(FlextMeltanoConfig):
     ] = FlextDbtLdapModelsConfigNamespace.DbtLdapNamespace()
 
 
-if TYPE_CHECKING:
-    config: FlextDbtLdapConfig
+config: FlextDbtLdapConfig
+"""The process-wide frozen config singleton; resolved on first read."""
 
 
 def __getattr__(name: str) -> FlextDbtLdapConfig:

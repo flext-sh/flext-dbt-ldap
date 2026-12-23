@@ -18,14 +18,13 @@
   Development :: Libraries :: Python Modules, Typing :: Typed
 - Project class: `integration`
 - Keywords: `data-transformation`, `dbt`, `enterprise`, `flext`, `sql`, `typed`
-- Main facades: `FlextDbtLdap`, `FlextDbtLdapConfig`, `FlextDbtLdapConstants`,
-  `FlextDbtLdapModels`, `FlextDbtLdapModelsConfigNamespace`, `FlextDbtLdapProtocols`,
-  `FlextDbtLdapServiceBase`, `FlextDbtLdapSettings` (+3 more)
-- Alias exports: `c`, `d`, `e`, `h`, `m`, `p`, `r`, `s`, `t`, `u`, `x`
-- Public symbol exports: `FlextDbtLdap`, `FlextDbtLdapConfig`, `FlextDbtLdapConstants`,
-  `FlextDbtLdapModels`, `FlextDbtLdapModelsConfigNamespace`, `FlextDbtLdapProtocols`,
-  `FlextDbtLdapServiceBase`, `FlextDbtLdapSettings`, `FlextDbtLdapTypes`,
-  `FlextDbtLdapUtilities` (+5 more)
+- Main facades: `FlextDbtLdapVersion`, `FlextDbtLdapConfig`, `FlextDbtLdapSettings`,
+  `FlextDbtLdap`, `FlextDbtLdapServiceBase`, `FlextDbtLdapModelsConfigNamespace`,
+  `FlextDbtLdapConstants`, `FlextDbtLdapModels` (+3 more)
+- Alias exports: `s`, `c`, `m`, `p`, `t`, `u`, `d`, `e`, `h`, `r`, `x`
+- Public symbol exports: `FlextDbtLdapVersion`, `FlextDbtLdapConfig`, `config`,
+  `FlextDbtLdapSettings`, `settings`, `FlextDbtLdap`, `dbt_ldap`,
+  `FlextDbtLdapServiceBase`, `main`, `FlextDbtLdapModelsConfigNamespace` (+5 more)
 - Exported module shortcuts: *none*
 - Generated module pages: `9`
 

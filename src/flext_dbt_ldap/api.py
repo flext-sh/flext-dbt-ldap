@@ -9,7 +9,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, override
+from typing import override
 
 from flext_meltano import FlextMeltanoDbtServiceBase
 
@@ -55,8 +55,8 @@ class FlextDbtLdap(FlextDbtLdapSync):
         )
 
 
-if TYPE_CHECKING:
-    dbt_ldap: FlextDbtLdap
+dbt_ldap: FlextDbtLdap
+"""The process-wide dbt_ldap facade singleton; resolved on first read."""
 
 
 def __getattr__(name: str) -> FlextDbtLdap:
