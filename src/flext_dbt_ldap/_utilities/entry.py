@@ -13,7 +13,8 @@ from typing import TYPE_CHECKING
 from flext_ldap import u as ul
 from flext_meltano import u
 
-from flext_dbt_ldap import _utilities, c, t
+from flext_dbt_ldap import c, t
+from flext_dbt_ldap._utilities import FlextDbtLdapUtilitiesMacros
 
 if TYPE_CHECKING:
     from flext_ldif import p as lp
@@ -41,7 +42,7 @@ class FlextDbtLdapUtilitiesEntry:
         if raw_flag is None:
             return True
         try:
-            return _utilities.FlextDbtLdapUtilitiesMacros.user_active(int(raw_flag))
+            return FlextDbtLdapUtilitiesMacros.user_active(int(raw_flag))
         except c.Meltano.SINGER_SAFE_EXCEPTIONS:
             u.fetch_logger(__name__).exception(
                 "Failed to parse userAccountControl value: %s", raw_flag

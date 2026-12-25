@@ -13,8 +13,7 @@ from typing import TYPE_CHECKING, override
 
 from flext_meltano import FlextMeltanoDbtServiceBase
 
-import flext_dbt_ldap
-from flext_dbt_ldap import FlextDbtLdapSettings, p, r, t
+from flext_dbt_ldap import FlextDbtLdapSettings, p, r, settings, t
 from flext_dbt_ldap.services import FlextDbtLdapSync
 
 
@@ -50,9 +49,7 @@ class FlextDbtLdap(FlextDbtLdapSync):
             The resulting ``p.Result[t.JsonMapping]``.
 
         """
-        return r[t.JsonMapping].ok(
-            (flext_dbt_ldap.settings).model_dump(exclude_none=True)
-        )
+        return r[t.JsonMapping].ok((settings).model_dump(exclude_none=True))
 
 
 if TYPE_CHECKING:

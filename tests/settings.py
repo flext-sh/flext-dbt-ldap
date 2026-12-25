@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from flext_tests import FlextTestsSettings
 
-from flext_dbt_ldap import FlextDbtLdapSettings
+from tests import FlextDbtLdapSettings
 
 
 class TestsFlextDbtLdapSettings(FlextDbtLdapSettings, FlextTestsSettings):

@@ -7,7 +7,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-import flext_infra
+from flext_infra import FlextInfraTestRunner
 from packaging.version import Version
 
 from flext_dbt_ldap import (
@@ -45,7 +45,7 @@ class TestsFlextDbtLdapVersion:
         tm.that(__version_info__, eq=Version(__version__).release)
 
     @staticmethod
-    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+    @FlextInfraTestRunner.nodes.mark.parametrize(
         "field_value",
         [
             __title__,
