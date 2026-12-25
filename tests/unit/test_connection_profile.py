@@ -7,8 +7,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from flext_dbt_ldap import FlextDbtLdapServiceBase
-from tests import m, p, tm
+from tests import FlextDbtLdapServiceBase, m, p, tm
 
 
 class TestsFlextDbtLdapConnectionProfile:
