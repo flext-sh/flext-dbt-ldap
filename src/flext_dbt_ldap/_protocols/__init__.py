@@ -21,7 +21,16 @@ if TYPE_CHECKING:
     from flext_dbt_ldap._protocols.shared import FlextDbtLdapProtocolsShared
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextDbtLdapProtocolsBase": ".base",
+    "FlextDbtLdapProtocolsConfig": ".config",
+    "FlextDbtLdapProtocolsDbt": ".dbt",
+    "FlextDbtLdapProtocolsDimensions": ".dimensions",
+    "FlextDbtLdapProtocolsResults": ".results",
+    "FlextDbtLdapProtocolsSchema": ".schema",
+    "FlextDbtLdapProtocolsShared": ".shared",
+}
+__all__ = (
     "FlextDbtLdapProtocolsBase",
     "FlextDbtLdapProtocolsConfig",
     "FlextDbtLdapProtocolsDbt",
@@ -31,17 +40,4 @@ __all__: tuple[str, ...] = (
     "FlextDbtLdapProtocolsShared",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextDbtLdapProtocolsBase": ".base",
-        "FlextDbtLdapProtocolsConfig": ".config",
-        "FlextDbtLdapProtocolsDbt": ".dbt",
-        "FlextDbtLdapProtocolsDimensions": ".dimensions",
-        "FlextDbtLdapProtocolsResults": ".results",
-        "FlextDbtLdapProtocolsSchema": ".schema",
-        "FlextDbtLdapProtocolsShared": ".shared",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
