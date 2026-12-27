@@ -20,7 +20,15 @@ if TYPE_CHECKING:
     from flext_dbt_ldap._models.shared import FlextDbtLdapModelsShared
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextDbtLdapModelsConfig": ".config",
+    "FlextDbtLdapModelsDbt": ".dbt",
+    "FlextDbtLdapModelsDimensions": ".dimensions",
+    "FlextDbtLdapModelsResults": ".results",
+    "FlextDbtLdapModelsSchema": ".schema",
+    "FlextDbtLdapModelsShared": ".shared",
+}
+__all__ = (
     "FlextDbtLdapModelsConfig",
     "FlextDbtLdapModelsDbt",
     "FlextDbtLdapModelsDimensions",
@@ -29,16 +37,4 @@ __all__: tuple[str, ...] = (
     "FlextDbtLdapModelsShared",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextDbtLdapModelsConfig": ".config",
-        "FlextDbtLdapModelsDbt": ".dbt",
-        "FlextDbtLdapModelsDimensions": ".dimensions",
-        "FlextDbtLdapModelsResults": ".results",
-        "FlextDbtLdapModelsSchema": ".schema",
-        "FlextDbtLdapModelsShared": ".shared",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

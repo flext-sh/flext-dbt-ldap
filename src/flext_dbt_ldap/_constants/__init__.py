@@ -20,21 +20,17 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextDbtLdapConstantsAttributes": ".attributes",
+    "FlextDbtLdapConstantsBase": ".base",
+    "FlextDbtLdapConstantsSearch": ".search",
+    "FlextDbtLdapConstantsTransformation": ".transformation",
+}
+__all__ = (
     "FlextDbtLdapConstantsAttributes",
     "FlextDbtLdapConstantsBase",
     "FlextDbtLdapConstantsSearch",
     "FlextDbtLdapConstantsTransformation",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextDbtLdapConstantsAttributes": ".attributes",
-        "FlextDbtLdapConstantsBase": ".base",
-        "FlextDbtLdapConstantsSearch": ".search",
-        "FlextDbtLdapConstantsTransformation": ".transformation",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
